@@ -1,0 +1,97 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.2.9 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.2.9">
+  <diagram name="Student Portfolio Database" id="db-schema-minimal">
+    <mxGraphModel dx="1720" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="table-users" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;users&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;phone&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;password&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;email&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;first_name&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;last_name&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;role_id (FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;created_at&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="840" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-users-projects" edge="1" parent="1" source="JylLA0N7s7T8N4u8XXk9-1" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;entryX=1.004;entryY=0.707;entryDx=0;entryDy=0;entryPerimeter=0;fontFamily=Helvetica;exitX=0.003;exitY=0.219;exitDx=0;exitDy=0;exitPerimeter=0;" target="table-users" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="1140" y="740" as="sourcePoint" />
+            <mxPoint x="1079.7299999999998" y="642.48" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-1" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;roles&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;name&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;permissons&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;description&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="1080" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-2" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;catigories&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;name&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;description&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="1480" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-3" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;dishes&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;name&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;description&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;price&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;weight&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;image&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;is_available&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;category_id (FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;feature&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;promotion_id (FK)&lt;/span&gt;&lt;br&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="1200" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-4" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;promotions&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;name&lt;/span&gt;&lt;/p&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;description&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="1480" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-5" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;igredients&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;name&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;unit&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;stock_quantity&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;expiration_date&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="840" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-6" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;dish_igredients&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;dish_id (FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;ingredient_id (FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;quantity_required&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="1040" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-7" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;orders&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;id (PK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;user_id (FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;address&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;comment&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;status&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;is_paid&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;total_price&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;created_at&lt;/span&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="640" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-8" parent="1" style="verticalAlign=top;align=left;overflow=fill;fontSize=12;fontFamily=Helvetica;html=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b&gt;order_items&lt;/b&gt;&lt;/p&gt;&lt;hr&gt;&lt;p style=&quot;margin:0px;margin-left:4px;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap; background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;id (PK)&lt;/span&gt;&lt;/p&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&amp;nbsp;order_id (FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&amp;nbsp;dish_id(FK)&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&amp;nbsp;dish_price&lt;/span&gt;&lt;br style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&lt;span style=&quot;text-align: center; text-wrap-mode: wrap;&quot;&gt;&amp;nbsp;quantity&lt;/span&gt;" vertex="1">
+          <mxGeometry height="180" width="120" x="840" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-10" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontFamily=Helvetica;exitX=0.003;exitY=0.219;exitDx=0;exitDy=0;exitPerimeter=0;" target="JylLA0N7s7T8N4u8XXk9-3" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="1480" y="480" as="sourcePoint" />
+            <mxPoint x="1360" y="568" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-11" edge="1" parent="1" source="JylLA0N7s7T8N4u8XXk9-4" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;entryX=1.007;entryY=0.928;entryDx=0;entryDy=0;fontFamily=Helvetica;exitX=-0.008;exitY=0.221;exitDx=0;exitDy=0;exitPerimeter=0;entryPerimeter=0;" target="JylLA0N7s7T8N4u8XXk9-3" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <Array as="points">
+              <mxPoint x="1400" y="680" />
+              <mxPoint x="1400" y="607" />
+            </Array>
+            <mxPoint x="1500" y="650" as="sourcePoint" />
+            <mxPoint x="1340" y="745" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-15" edge="1" parent="1" source="JylLA0N7s7T8N4u8XXk9-7" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;fontFamily=Helvetica;exitX=0.995;exitY=0.191;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.002;entryY=0.311;entryDx=0;entryDy=0;entryPerimeter=0;" target="JylLA0N7s7T8N4u8XXk9-8" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="474" />
+              <mxPoint x="800" y="466" />
+            </Array>
+            <mxPoint x="860" y="670" as="sourcePoint" />
+            <mxPoint x="890" y="861.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-18" edge="1" parent="1" source="table-users" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;fontFamily=Helvetica;entryX=0.989;entryY=0.29;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.007;exitY=0.211;exitDx=0;exitDy=0;exitPerimeter=0;" target="JylLA0N7s7T8N4u8XXk9-7" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="718" />
+              <mxPoint x="780" y="492" />
+            </Array>
+            <mxPoint x="780" y="730" as="sourcePoint" />
+            <mxPoint x="830.0400000000004" y="859.3800000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-19" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;entryX=-0.006;entryY=0.382;entryDx=0;entryDy=0;fontFamily=Helvetica;entryPerimeter=0;" target="JylLA0N7s7T8N4u8XXk9-6" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="960" y="196" as="sourcePoint" />
+            <mxPoint x="1260" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-20" edge="1" parent="1" source="JylLA0N7s7T8N4u8XXk9-3" style="edgeStyle=orthogonalEdgeStyle;fontSize=12;html=1;endArrow=ERmany;startArrow=ERone;rounded=0;fontFamily=Helvetica;entryX=0.992;entryY=0.378;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.222;exitDx=0;exitDy=0;exitPerimeter=0;" target="JylLA0N7s7T8N4u8XXk9-6" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="1380.6451612903227" y="370" as="sourcePoint" />
+            <mxPoint x="1170" y="229" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="JylLA0N7s7T8N4u8XXk9-21" edge="1" parent="1" source="JylLA0N7s7T8N4u8XXk9-8" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=ERmandOne;startArrow=ERmandOne;rounded=0;exitX=0.998;exitY=0.389;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="1080" y="580" as="sourcePoint" />
+            <mxPoint x="1200" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
