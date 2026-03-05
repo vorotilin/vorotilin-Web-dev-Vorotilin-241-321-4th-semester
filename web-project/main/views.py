@@ -10,33 +10,33 @@ from .models import Categories, Dishes, Orders, Ingredients
 def index(request):
     categories = Categories.objects.order_by('name')
     context = {'categories': categories}
-    return render(request, 'menu/index.html', context)
+    return render(request, 'main/index.html', context)
 
 
 def category_detail(request, slug):
     category = get_object_or_404(Categories, slug=slug)
     dishes = Dishes.available.filter(category=category).order_by('name')
     context = {'category': category, 'dishes': dishes}
-    return render(request, 'menu/category_detail.html', context)
+    return render(request, 'main/category_detail.html', context)
 
 
 def dish_detail(request, pk):
     dish = get_object_or_404(Dishes, pk=pk)
     context = {'dish': dish}
-    return render(request, 'menu/dish_detail.html', context)
+    return render(request, 'main/dish_detail.html', context)
 
 
 def hits(request):
     dishes = Dishes.available.filter(feature='hit').order_by('-created_at')
     context = {'dishes': dishes}
-    return render(request, 'menu/hits.html', context)
+    return render(request, 'main/hits.html', context)
 
 
 def new_dishes(request):
     thirty_days_ago = timezone.now() - timezone.timedelta(days=30)
     dishes = Dishes.available.filter(created_at__gte=thirty_days_ago).order_by('-created_at')
     context = {'dishes': dishes}
-    return render(request, 'menu/new_dishes.html', context)
+    return render(request, 'main/new_dishes.html', context)
 
 
 def active_promotions(request):
@@ -46,13 +46,13 @@ def active_promotions(request):
         promotion__finished_at__gte=now
     ).order_by('promotion', 'name')
     context = {'dishes': dishes}
-    return render(request, 'menu/promotions.html', context)
+    return render(request, 'main/promotions.html', context)
 
 
 def order_detail(request, pk):
     order = get_object_or_404(Orders, pk=pk)
     context = {'order': order}
-    return render(request, 'menu/order_detail.html', context)
+    return render(request, 'main/order_detail.html', context)
 
 
 def orders_in_progress(request):
@@ -60,7 +60,7 @@ def orders_in_progress(request):
         status__in=['new', 'preparing', 'delivering']
     ).order_by('created_at')
     context = {'orders': orders}
-    return render(request, 'menu/orders_in_progress.html', context)
+    return render(request, 'main/orders_in_progress.html', context)
 
 
 def completed_orders(request):
@@ -69,7 +69,7 @@ def completed_orders(request):
         is_paid=True
     ).order_by('-created_at')
     context = {'orders': orders}
-    return render(request, 'menu/completed_orders.html', context)
+    return render(request, 'main/completed_orders.html', context)
 
 
 def expired_ingredients(request):
@@ -78,19 +78,19 @@ def expired_ingredients(request):
         expiration_date__lt=today
     ).order_by('expiration_date')
     context = {'ingredients': ingredients}
-    return render(request, 'menu/expired_ingredients.html', context)
+    return render(request, 'main/expired_ingredients.html', context)
 
 
 def available_dishes(request):
     dishes = Dishes.available.exclude(feature='').order_by('category__name', 'name')
     context = {'dishes': dishes}
-    return render(request, 'menu/available_dishes.html', context)
+    return render(request, 'main/available_dishes.html', context)
 
 
 def dishes_without_promotions(request):
     dishes = Dishes.available.exclude(promotion__isnull=False).order_by('name')
     context = {'dishes': dishes}
-    return render(request, 'menu/dishes_without_promotions.html', context)
+    return render(request, 'main/dishes_without_promotions.html', context)
 
 
 def statistics(request):
@@ -124,4 +124,4 @@ def statistics(request):
         'category_revenue': category_revenue,
         'total_revenue': total_revenue,
     }
-    return render(request, 'menu/statistics.html', context)
+    return render(request, 'main/statistics.html', context)
