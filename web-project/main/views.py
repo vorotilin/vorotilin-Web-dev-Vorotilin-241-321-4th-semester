@@ -1,10 +1,9 @@
-from django.shortcuts import render
-
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
+from datetime import timedelta
 from django.db.models import Count, Sum, Avg
 
-from .models import Categories, Dishes, Orders, Ingredients
+from .models import Categories, Dishes, Orders, Ingredients, Roles
 
 
 def index(request):
@@ -33,7 +32,7 @@ def hits(request):
 
 
 def new_dishes(request):
-    thirty_days_ago = timezone.now() - timezone.timedelta(days=30)
+    thirty_days_ago = timezone.now() - timedelta(days=30)
     dishes = Dishes.available.filter(created_at__gte=thirty_days_ago).order_by('-created_at')
     context = {'dishes': dishes}
     return render(request, 'main/new_dishes.html', context)
@@ -91,6 +90,13 @@ def dishes_without_promotions(request):
     dishes = Dishes.available.exclude(promotion__isnull=False).order_by('name')
     context = {'dishes': dishes}
     return render(request, 'main/dishes_without_promotions.html', context)
+
+
+def role_users(request, pk):
+    role = get_object_or_404(Roles, pk=pk)
+    users = role.users.order_by('last_name', 'first_name')
+    context = {'role': role, 'users': users}
+    return render(request, 'main/role_users.html', context)
 
 
 def statistics(request):

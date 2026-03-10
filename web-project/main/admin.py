@@ -1,7 +1,5 @@
 from django.contrib import admin
-
-from django.contrib import admin
-from .models import Roles, Users, Categories, Promotions, Dishes, Ingredients, DishIngredients, Orders, OrderItems
+from .models import Roles, Users, Categories, Promotions, Tags, Dishes, Ingredients, DishIngredients, Orders, OrderItems
 
 
 class UsersInline(admin.TabularInline):
@@ -84,6 +82,12 @@ class PromotionsAdmin(admin.ModelAdmin):
         return obj.is_active()
 
 
+@admin.register(Tags)
+class TagsAdmin(admin.ModelAdmin):
+    list_display = ('name',)
+    search_fields = ('name',)
+
+
 @admin.register(Dishes)
 class DishesAdmin(admin.ModelAdmin):
     list_display = ('name', 'category', 'price', 'weight', 'feature', 'is_available', 'created_at')
@@ -93,6 +97,7 @@ class DishesAdmin(admin.ModelAdmin):
     raw_id_fields = ('promotion',)
     readonly_fields = ('created_at',)
     date_hierarchy = 'created_at'
+    filter_horizontal = ('tags',)
     inlines = [DishIngredientsInline]
 
 
@@ -102,6 +107,7 @@ class IngredientsAdmin(admin.ModelAdmin):
     list_display_links = ('name',)
     list_filter = ('unit',)
     search_fields = ('name',)
+    date_hierarchy = 'expiration_date'
 
     @admin.display(description='Просрочен', boolean=True)
     def expired_status(self, obj):

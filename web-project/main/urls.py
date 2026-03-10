@@ -17,4 +17,5 @@ urlpatterns = [
     path('dishes/featured/', views.available_dishes, name='available-dishes'),
     path('dishes/no-promo/', views.dishes_without_promotions, name='dishes-without-promotions'),
     path('statistics/', views.statistics, name='statistics'),
+    path('roles/<int:pk>/users/', views.role_users, name='role-users'),
 ]

@@ -60,7 +60,7 @@ class Categories(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse('category-detail', kwargs={'slug': self.slug})
+        return reverse('main:category-detail', kwargs={'slug': self.slug})
 
 
 class Promotions(models.Model):
@@ -82,6 +82,18 @@ class Promotions(models.Model):
         if self.finished_at:
             return self.started_at <= now <= self.finished_at
         return self.started_at <= now
+
+
+class Tags(models.Model):
+    name = models.CharField(max_length=100, verbose_name='Название')
+
+    class Meta:
+        verbose_name = 'Тег'
+        verbose_name_plural = 'Теги'
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
 
 
 class Dishes(models.Model):
@@ -119,6 +131,11 @@ class Dishes(models.Model):
         related_name='dishes',
         verbose_name='Акция'
     )
+    tags = models.ManyToManyField(
+        'Tags',
+        blank=True,
+        verbose_name='Теги'
+    )
     created_at = models.DateTimeField(default=timezone.now, verbose_name='Дата добавления')
 
     objects = models.Manager()
@@ -133,7 +150,7 @@ class Dishes(models.Model):
         return self.name
 
     def get_absolute_url(self):
-        return reverse('dish-detail', kwargs={'pk': self.pk})
+        return reverse('main:dish-detail', kwargs={'pk': self.pk})
 
 
 class Ingredients(models.Model):
@@ -226,7 +243,7 @@ class Orders(models.Model):
         return f'Заказ №{self.pk} от {self.customer_name}'
 
     def get_absolute_url(self):
-        return reverse('order-detail', kwargs={'pk': self.pk})
+        return reverse('main:order-detail', kwargs={'pk': self.pk})
 
 
 class OrderItems(models.Model):
