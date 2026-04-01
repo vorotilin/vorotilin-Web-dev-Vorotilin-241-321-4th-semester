@@ -136,6 +136,12 @@ class Dishes(models.Model):
         blank=True,
         verbose_name='Теги'
     )
+    ingredients_list = models.ManyToManyField(
+        'Ingredients',
+        through='DishIngredients',
+        through_fields=('dish', 'ingredient'),
+        verbose_name='Список ингредиентов'
+    )
     created_at = models.DateTimeField(default=timezone.now, verbose_name='Дата добавления')
 
     objects = models.Manager()

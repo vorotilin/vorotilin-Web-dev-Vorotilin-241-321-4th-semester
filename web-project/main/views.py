@@ -3,24 +3,29 @@ from django.utils import timezone
 from datetime import timedelta
 from django.db.models import Count, Sum, Avg
 
-from .models import Categories, Dishes, Orders, Ingredients, Roles
+from django.shortcuts import redirect
+from .models import Categories, Dishes, Orders, Ingredients, Roles, Tags
+from .forms import TagForm
 
 
 def index(request):
-    categories = Categories.objects.order_by('name')
+    categories = Categories.objects.prefetch_related('dishes').order_by('name')
     context = {'categories': categories}
     return render(request, 'main/index.html', context)
 
 
 def category_detail(request, slug):
     category = get_object_or_404(Categories, slug=slug)
-    dishes = Dishes.available.filter(category=category).order_by('name')
+    dishes = Dishes.available.select_related('category', 'promotion').filter(category=category).order_by('name')
     context = {'category': category, 'dishes': dishes}
     return render(request, 'main/category_detail.html', context)
 
 
 def dish_detail(request, pk):
-    dish = get_object_or_404(Dishes, pk=pk)
+    dish = get_object_or_404(
+        Dishes.objects.select_related('category', 'promotion').prefetch_related('tags', 'dish_ingredients__ingredient'),
+        pk=pk
+    )
     context = {'dish': dish}
     return render(request, 'main/dish_detail.html', context)
 
@@ -49,7 +54,7 @@ def active_promotions(request):
 
 
 def order_detail(request, pk):
-    order = get_object_or_404(Orders, pk=pk)
+    order = get_object_or_404(Orders.objects.select_related('user').prefetch_related('items'), pk=pk)
     context = {'order': order}
     return render(request, 'main/order_detail.html', context)
 
@@ -97,6 +102,40 @@ def role_users(request, pk):
     users = role.users.order_by('last_name', 'first_name')
     context = {'role': role, 'users': users}
     return render(request, 'main/role_users.html', context)
+
+
+def tag_list(request):
+    tags = Tags.objects.order_by('name')
+    context = {'tags': tags}
+    return render(request, 'main/tag_list.html', context)
+
+
+def tag_create(request):
+    form = TagForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        return redirect('main:tag-list')
+    context = {'form': form}
+    return render(request, 'main/tag_form.html', context)
+
+
+def tag_update(request, pk):
+    tag = get_object_or_404(Tags, pk=pk)
+    form = TagForm(request.POST or None, instance=tag)
+    if form.is_valid():
+        form.save()
+        return redirect('main:tag-list')
+    context = {'form': form}
+    return render(request, 'main/tag_form.html', context)
+
+
+def tag_delete(request, pk):
+    tag = get_object_or_404(Tags, pk=pk)
+    if request.method == 'POST':
+        tag.delete()
+        return redirect('main:tag-list')
+    context = {'tag': tag}
+    return render(request, 'main/tag_confirm_delete.html', context)
 
 
 def statistics(request):

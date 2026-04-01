@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django
+*.sqlite3
+/web-project/media/
+/web-project/staticfiles/
+
+# Env
+.env
+.venv/
+venv/
+
+# Docs
+documentation.md

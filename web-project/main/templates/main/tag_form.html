@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Тег</title></head>
+<body>
+<h1>{% if form.instance.pk %}Редактировать тег{% else %}Новый тег{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Сохранить</button>
+</form>
+<a href="{% url 'main:tag-list' %}">Отмена</a>
+</body>
+</html>

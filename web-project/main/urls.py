@@ -18,4 +18,8 @@ urlpatterns = [
     path('dishes/no-promo/', views.dishes_without_promotions, name='dishes-without-promotions'),
     path('statistics/', views.statistics, name='statistics'),
     path('roles/<int:pk>/users/', views.role_users, name='role-users'),
+    path('tags/', views.tag_list, name='tag-list'),
+    path('tags/create/', views.tag_create, name='tag-create'),
+    path('tags/<int:pk>/edit/', views.tag_update, name='tag-update'),
+    path('tags/<int:pk>/delete/', views.tag_delete, name='tag-delete'),
 ]

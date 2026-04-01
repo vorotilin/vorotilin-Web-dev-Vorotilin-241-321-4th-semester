@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Теги</title></head>
+<body>
+<h1>Теги</h1>
+<a href="{% url 'main:tag-create' %}">Добавить тег</a>
+<ul>
+  {% for tag in tags %}
+  <li>
+    {{ tag.name }}
+    <a href="{% url 'main:tag-update' tag.pk %}">Редактировать</a>
+    <a href="{% url 'main:tag-delete' tag.pk %}">Удалить</a>
+  </li>
+  {% empty %}
+  <li>Теги отсутствуют</li>
+  {% endfor %}
+</ul>
+</body>
+</html>

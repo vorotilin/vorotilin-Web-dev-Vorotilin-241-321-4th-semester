@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Удаление тега</title></head>
+<body>
+<h1>Удалить тег «{{ tag.name }}»?</h1>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Удалить</button>
+</form>
+<a href="{% url 'main:tag-list' %}">Отмена</a>
+</body>
+</html>
