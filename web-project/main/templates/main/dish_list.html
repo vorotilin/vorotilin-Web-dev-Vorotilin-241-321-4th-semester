@@ -3,7 +3,7 @@
 {% block title %}Меню — Пельмешка{% endblock %}
 
 {% block content %}
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;">
+<div class="dish-list-header">
   <div>
     <h1 class="page-title">Меню</h1>
     <p class="page-subtitle">Все блюда ресторана</p>
@@ -28,29 +28,29 @@
       {% for dish in dishes %}
       <tr>
         <td>
-          <a href="{% url 'main:dish-detail' dish.pk %}" style="font-weight:600;color:#2D5016;text-decoration:none;">
+          <a href="{% url 'main:dish-detail' dish.pk %}" class="dish-list-link">
             {{ dish.name }}
           </a>
         </td>
-        <td style="color:#666;">{{ dish.category.name }}</td>
+        <td class="td-muted">{{ dish.category.name }}</td>
         <td style="font-weight:600;">{{ dish.price }} ₽</td>
-        <td style="color:#666;">{{ dish.weight }} г</td>
+        <td class="td-muted">{{ dish.weight }} г</td>
         <td>
           {% if dish.feature %}
           <span class="dish-card-badge {{ dish.feature }}">{{ dish.get_feature_display }}</span>
           {% else %}
-          <span style="color:#ccc;">—</span>
+          <span class="td-muted">—</span>
           {% endif %}
         </td>
         <td>
           {% if dish.is_available %}
-          <span style="color:#3A6B1A;font-weight:600;">✓</span>
+          <span class="status-yes" aria-label="В наличии">✓</span>
           {% else %}
-          <span style="color:#C0392B;">✗</span>
+          <span class="status-no" aria-label="Нет в наличии">✗</span>
           {% endif %}
         </td>
         <td>
-          <div style="display:flex;gap:8px;">
+          <div class="td-actions">
             <a href="{% url 'main:dish-edit' dish.pk %}" class="btn btn-outline btn-sm">Изменить</a>
             <a href="{% url 'main:dish-delete' dish.pk %}" class="btn btn-danger btn-sm">Удалить</a>
           </div>
@@ -58,7 +58,7 @@
       </tr>
       {% empty %}
       <tr>
-        <td colspan="7" style="text-align:center;padding:40px;color:#999;">Блюд пока нет</td>
+        <td colspan="7" style="text-align:center;padding:2.5rem;color:#999;">Блюд пока нет</td>
       </tr>
       {% endfor %}
     </tbody>

@@ -6,425 +6,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Пельмешка{% endblock %}</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --green:      #619648;
-      --green-btn:  #619648;
-      --green-hover:#4e7a39;
-      --cream:      #FFF6ED;
-      --white:      #FFFFFF;
-      --text:       #302622;
-      --text-muted: #666666;
-      --border:     #E8DDD4;
-      --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ── NAVBAR ── */
-    .navbar {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .navbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      gap: 40px;
-    }
-    .navbar-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .navbar-logo-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .navbar-logo-icon img { width: 22px; height: 22px; }
-    .navbar-logo-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--green);
-    }
-    .navbar-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-      flex: 1;
-      justify-content: center;
-    }
-    .navbar-links a {
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.2s;
-    }
-    .navbar-links a:hover,
-    .navbar-links a.active { color: var(--green); }
-    .navbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .navbar-actions a {
-      display: flex;
-      align-items: center;
-      opacity: 0.6;
-      transition: opacity 0.2s;
-    }
-    .navbar-actions a:hover { opacity: 1; }
-    .navbar-actions img { width: 24px; height: 24px; }
-
-    /* ── MAIN CONTENT ── */
-    .main-content {
-      flex: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-      padding: 40px 24px;
-    }
-
-    /* ── SECTION HEADER ── */
-    .section-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .section-link {
-      font-size: 14px;
-      color: var(--green);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .section-link:hover { text-decoration: none; }
-
-    /* ── CARDS ROW ── */
-    .cards-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 20px;
-    }
-
-    /* ── DISH CARD ── */
-    .dish-card {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--card-shadow);
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-    }
-    .dish-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
-    }
-    .dish-card-img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      background: var(--cream);
-    }
-    .dish-card-img-placeholder {
-      width: 100%;
-      aspect-ratio: 1;
-      background: var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .dish-card-img-placeholder img { width: 56px; height: 56px; opacity: 0.35; }
-    .dish-card-body {
-      padding: 14px 16px 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .dish-card-name {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .dish-card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-    }
-    .dish-card-price {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .dish-card-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 20px;
-      background: #FFF3CD;
-      color: #856404;
-    }
-    .dish-card-badge.hit   { background: #FFE0E0; color: #C0392B; }
-    .dish-card-badge.new   { background: #D4EDDA; color: #155724; }
-    .dish-card-badge.promo { background: #FFF3CD; color: #856404; }
-
-    /* ── BTN ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      font-family: 'Montserrat', sans-serif;
-      cursor: pointer;
-      text-decoration: none;
-      border: none;
-      transition: background 0.2s, opacity 0.2s;
-    }
-    .btn-primary { background: var(--green-btn); color: white; }
-    .btn-primary:hover { background: var(--green-hover); }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid var(--green-btn);
-      color: var(--green-btn);
-    }
-    .btn-outline:hover { background: var(--green-btn); color: white; }
-    .btn-danger { background: #C0392B; color: white; }
-    .btn-danger:hover { background: #A93226; }
-    .btn-sm { padding: 6px 14px; font-size: 13px; }
-
-    /* ── FORM ── */
-    .form-card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: var(--card-shadow);
-      max-width: 560px;
-    }
-    .form-group { margin-bottom: 20px; }
-    .form-label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .form-control {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 14px;
-      font-family: 'Montserrat', sans-serif;
-      background: var(--white);
-      color: var(--text);
-      transition: border-color 0.2s;
-    }
-    .form-control:focus { outline: none; border-color: var(--green-btn); }
-    .form-actions { display: flex; gap: 12px; align-items: center; }
-
-    /* ── TABLE ── */
-    .table-wrap {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--card-shadow);
-    }
-    table { width: 100%; border-collapse: collapse; }
-    th {
-      background: var(--cream);
-      padding: 12px 16px;
-      text-align: left;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    td {
-      padding: 14px 16px;
-      font-size: 14px;
-      border-top: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    tr:hover td { background: #FAFAF7; }
-
-    /* ── SEARCH BAR ── */
-    .search-bar { display: flex; gap: 10px; max-width: 480px; }
-    .search-bar .form-control { flex: 1; }
-
-    /* ── ALERT ── */
-    .alert { padding: 14px 18px; border-radius: 10px; font-size: 14px; margin-bottom: 20px; }
-    .alert-success { background: #D4EDDA; color: #155724; border: 1px solid #C3E6CB; }
-    .alert-warning { background: #FFF3CD; color: #856404; border: 1px solid #FFEEBA; }
-
-    /* ── PAGE TITLE ── */
-    .page-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .page-subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; }
-
-    /* ── FOOTER ── */
-    footer {
-      background: #302622;
-      color: #c4b8b3;
-      padding: 40px 24px 24px;
-      margin-top: auto;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: flex-start;
-      gap: 60px;
-      flex-wrap: wrap;
-    }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
-    .footer-logo-icon {
-      width: 36px;
-      height: 36px;
-      background: var(--green-btn);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .footer-logo-icon img { width: 22px; height: 22px; }
-    .footer-brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      color: white;
-    }
-    .footer-nav { display: flex; flex-direction: column; gap: 10px; }
-    .footer-nav a { color: #c4b8b3; text-decoration: none; font-size: 14px; transition: color 0.15s; }
-    .footer-nav a:hover { color: #ffffff !important; }
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 24px auto 0;
-      padding-top: 16px;
-      border-top: 1px solid #4a3a34;
-      font-size: 13px;
-      color: #8a7a74;
-    }
-
-    /* ── GLOBAL FALLBACK — неоформленные страницы ── */
-    body h1:not([class]) { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; margin-bottom: 16px; color: var(--text); }
-    body h2:not([class]) { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
-    body h3:not([class]) { font-size: 18px; font-weight: 600; margin-bottom: 10px; color: var(--text); }
-    body p:not([class])  { font-size: 14px; line-height: 1.6; color: var(--text-muted); margin-bottom: 12px; }
-    body ul:not([class]), body ol:not([class]) { padding-left: 20px; font-size: 14px; color: var(--text-muted); line-height: 1.8; }
-    body a:not([class])  { color: #c4b8b3; text-decoration: none; }
-    body a:not([class]):hover { color: var(--text); text-decoration: none; }
-    body input:not([class]), body select:not([class]), body textarea:not([class]) {
-      padding: 9px 13px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-size: 14px; font-family: 'Montserrat', sans-serif; background: var(--white);
-      color: var(--text); max-width: 100%;
-    }
-    body button:not([class]) {
-      padding: 10px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
-      font-family: 'Montserrat', sans-serif; cursor: pointer; border: none;
-      background: var(--green-btn); color: white; transition: background 0.2s;
-    }
-    body button:not([class]):hover { background: var(--green-hover); }
-    body table:not([class]) { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--card-shadow); }
-    body table:not([class]) th { background: var(--cream); padding: 11px 14px; text-align: left; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-    body table:not([class]) td { padding: 13px 14px; font-size: 14px; border-top: 1px solid var(--border); }
-
-    /* ── EMPTY STATE ── */
-    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
-    .empty-state-icon { margin-bottom: 16px; }
-    .empty-state-icon img { width: 48px; height: 48px; opacity: 0.4; }
-    .empty-state-text { font-size: 16px; }
-  </style>
+  <link rel="stylesheet" href="{% static 'main/style.css' %}">
   {% block extra_css %}{% endblock %}
 </head>
 <body>
 
-<nav class="navbar">
-  <div class="navbar-inner">
-    <a href="{% url 'main:index' %}" class="navbar-logo">
-      <div class="navbar-logo-icon">
-        <img src="{% static 'main/logo.svg' %}" alt="Пельмешка">
-      </div>
-      <span class="navbar-logo-text">Пельмешка</span>
-    </a>
-    <ul class="navbar-links">
-      <li><a href="{% url 'main:index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Главная</a></li>
-      <li><a href="{% url 'main:dish-list' %}" {% if request.resolver_match.url_name == 'dish-list' %}class="active"{% endif %}>Меню</a></li>
-      <li><a href="{% url 'main:active-promotions' %}" {% if request.resolver_match.url_name == 'active-promotions' %}class="active"{% endif %}>Акции</a></li>
-      <li><a href="{% url 'main:dish-search' %}" {% if request.resolver_match.url_name == 'dish-search' %}class="active"{% endif %}>Поиск</a></li>
-    </ul>
-    <div class="navbar-actions">
-      <a href="#" title="Профиль">
-        <img src="{% static 'main/icon-profile.svg' %}" alt="Профиль">
-      </a>
-      <a href="#" title="Корзина">
-        <img src="{% static 'main/icon-cart.svg' %}" alt="Корзина">
-      </a>
-    </div>
-  </div>
-</nav>
+<a href="#main-content" class="skip-link">Перейти к содержимому</a>
 
-<div class="main-content">
+<header>
+  <nav class="navbar" aria-label="Основная навигация">
+    <div class="navbar-inner">
+      <a href="{% url 'main:index' %}" class="navbar-logo">
+        <div class="navbar-logo-icon">
+          <img src="{% static 'main/logo.svg' %}" alt="" aria-hidden="true">
+        </div>
+        <span class="navbar-logo-text">Пельмешка</span>
+      </a>
+
+      <ul class="navbar-links" id="navbar-links">
+        <li><a href="{% url 'main:index' %}" {% if request.resolver_match.url_name == 'index' %}class="active"{% endif %}>Главная</a></li>
+        <li><a href="{% url 'main:dish-list' %}" {% if request.resolver_match.url_name == 'dish-list' %}class="active"{% endif %}>Меню</a></li>
+        <li><a href="{% url 'main:active-promotions' %}" {% if request.resolver_match.url_name == 'active-promotions' %}class="active"{% endif %}>Акции</a></li>
+        <li><a href="{% url 'main:dish-search' %}" {% if request.resolver_match.url_name == 'dish-search' %}class="active"{% endif %}>Поиск</a></li>
+      </ul>
+
+      <div class="navbar-actions">
+        <a href="#" class="navbar-action-link">
+          <img src="{% static 'main/icon-profile.svg' %}" alt="" aria-hidden="true">
+          <span class="sr-only">Профиль</span>
+        </a>
+        <a href="#" class="navbar-action-link">
+          <img src="{% static 'main/icon-cart.svg' %}" alt="" aria-hidden="true">
+          <span class="sr-only">Корзина</span>
+        </a>
+      </div>
+
+      <button class="navbar-burger" id="navbar-burger" aria-controls="navbar-links" aria-expanded="false" aria-label="Открыть меню навигации">
+        <img src="{% static 'main/icon-burger.svg' %}" alt="" aria-hidden="true">
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content" class="main-content">
   {% block content %}{% endblock %}
-</div>
+</main>
 
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="footer-logo-icon">
-        <img src="{% static 'main/logo.svg' %}" alt="Пельмешка">
+        <img src="{% static 'main/logo.svg' %}" alt="" aria-hidden="true">
       </div>
       <span class="footer-brand-name">Пельмешка</span>
     </div>
-    <nav class="footer-nav">
+    <nav class="footer-nav" aria-label="Страницы сайта">
       <a href="{% url 'main:index' %}">Главная</a>
       <a href="{% url 'main:dish-list' %}">Меню</a>
       <a href="{% url 'main:active-promotions' %}">Акции</a>
       <a href="{% url 'main:dish-search' %}">Поиск</a>
     </nav>
-    <nav class="footer-nav">
-      <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#6a5a54;margin-bottom:4px;display:block;">Задание 3</span>
+    <nav class="footer-nav" aria-label="Демо-ссылки">
+      <span class="footer-nav-label">Задание 3</span>
       <a href="{% url 'main:new-dishes' %}">Новинки (timezone)</a>
       <a href="{% url 'main:orders-in-progress' %}">Заказы в работе (filter)</a>
       <a href="{% url 'main:active-promotions' %}">Акции (filter + lte/gte)</a>
@@ -432,13 +75,11 @@
       <a href="{% url 'main:available-dishes' %}">Блюда с меткой (exclude)</a>
       <a href="{% url 'main:hits' %}">Хиты (filter + order_by)</a>
       <a href="{% url 'main:statistics' %}">Статистика (annotate + aggregate)</a>
-    </nav>
-    <nav class="footer-nav">
-      <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#6a5a54;margin-bottom:4px;display:block;">Задания 4–5</span>
+      <span class="footer-nav-label">Задания 4–5</span>
       <a href="{% url 'main:tag-list' %}">Теги (CRUD)</a>
       <a href="{% url 'main:completed-orders' %}">Завершённые заказы</a>
       <a href="{% url 'main:expired-ingredients' %}">Просроченные ингредиенты</a>
-      <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.8px;color:#6a5a54;margin:8px 0 4px;display:block;">Задание 6</span>
+      <span class="footer-nav-label">Задание 6</span>
       <a href="{% url 'main:dish-search' %}">Поиск (icontains)</a>
       <a href="{% url 'main:cancel-old-orders' %}">Отменить заказы (update)</a>
       <a href="{% url 'main:delete-unavailable' %}">Удалить недоступные (delete)</a>
@@ -449,6 +90,18 @@
   </div>
   <div class="footer-bottom">© 2025 Пельмешка — домашние вкусности рядом с вами</div>
 </footer>
+
+<script>
+  (function () {
+    var burger = document.getElementById('navbar-burger');
+    var links  = document.getElementById('navbar-links');
+    if (!burger || !links) return;
+    burger.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
 
 </body>
 </html>

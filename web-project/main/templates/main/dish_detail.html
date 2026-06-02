@@ -4,64 +4,64 @@
 {% block title %}{{ dish.name }} — Пельмешка{% endblock %}
 
 {% block content %}
-<div style="margin-bottom:24px;">
-  <a href="{% url 'main:dish-list' %}" style="color:#666;text-decoration:none;font-size:14px;">← Меню</a>
-</div>
+<a href="{% url 'main:dish-list' %}" class="back-link">← Меню</a>
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+<div class="dish-detail-layout">
 
   <!-- Фото -->
-  <div style="background:white;border-radius:20px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.08);">
+  <div class="dish-detail-photo">
     {% if dish.image %}
-    <img src="{{ dish.image.url }}" alt="{{ dish.name }}" style="width:100%;aspect-ratio:1;object-fit:cover;">
+    <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
     {% else %}
-    <div style="width:100%;aspect-ratio:1;background:#F5F0E8;display:flex;align-items:center;justify-content:center;">
-      <img src="{% static 'main/logo.svg' %}" alt="" style="width:80px;height:80px;opacity:0.25;filter:invert(25%) sepia(40%) saturate(400%) hue-rotate(60deg);">
+    <div class="dish-detail-photo-placeholder">
+      <img src="{% static 'main/logo.svg' %}" alt="" aria-hidden="true">
     </div>
     {% endif %}
   </div>
 
   <!-- Инфо -->
-  <div>
+  <div class="dish-detail-info">
     {% if dish.feature %}
-    <span class="dish-card-badge {{ dish.feature }}" style="margin-bottom:12px;display:inline-block;">{{ dish.get_feature_display }}</span>
+    <span class="dish-card-badge {{ dish.feature }}" style="margin-bottom:0.75rem;display:inline-block;">
+      {{ dish.get_feature_display }}
+    </span>
     {% endif %}
 
-    <h1 style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;line-height:1.15;margin-bottom:8px;">{{ dish.name }}</h1>
-    <p style="font-size:14px;color:#999;margin-bottom:20px;">
-      Категория: <a href="{{ dish.category.get_absolute_url }}" style="color:#619648;text-decoration:none;font-weight:600;">{{ dish.category.name }}</a>
+    <h1 class="dish-detail-heading">{{ dish.name }}</h1>
+    <p class="dish-detail-category">
+      Категория: <a href="{{ dish.category.get_absolute_url }}">{{ dish.category.name }}</a>
     </p>
 
-    <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:24px;">{{ dish.description }}</p>
+    <p class="dish-detail-description">{{ dish.description }}</p>
 
-    <!-- Нутриенты / вес -->
-    <div style="background:#F5F0E8;border-radius:12px;padding:16px 20px;margin-bottom:24px;">
-      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E0D9CE;">
-        <span style="font-size:14px;color:#666;">Порция</span>
-        <span style="font-size:14px;font-weight:600;">{{ dish.weight }} г</span>
+    <div class="dish-detail-meta">
+      <div class="dish-detail-meta-row">
+        <span class="dish-detail-meta-label">Порция</span>
+        <span class="dish-detail-meta-value">{{ dish.weight }} г</span>
       </div>
       {% if dish.promotion %}
-      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #E0D9CE;">
-        <span style="font-size:14px;color:#666;">Акция</span>
-        <span style="font-size:14px;font-weight:600;color:#619648;">{{ dish.promotion.name }}</span>
+      <div class="dish-detail-meta-row">
+        <span class="dish-detail-meta-label">Акция</span>
+        <span class="dish-detail-meta-value dish-detail-meta-value--green">{{ dish.promotion.name }}</span>
       </div>
       {% endif %}
       {% if dish.nutrition_file %}
-      <div style="padding:8px 0;">
-        <a href="{{ dish.nutrition_file.url }}" style="font-size:13px;color:#619648;font-weight:600;">📄 Файл КБЖУ</a>
+      <div class="dish-detail-meta-row">
+        <span class="dish-detail-meta-label">КБЖУ</span>
+        <a href="{{ dish.nutrition_file.url }}" class="dish-detail-meta-value dish-detail-meta-value--green">Скачать файл</a>
       </div>
       {% endif %}
     </div>
 
-    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
-      <span style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;">{{ dish.final_price }} ₽</span>
+    <div class="dish-detail-price-row">
+      <span class="dish-detail-price">{{ dish.final_price }} ₽</span>
       {% if dish.final_price != dish.price %}
-      <span style="font-size:18px;color:#999;text-decoration:line-through;">{{ dish.price }} ₽</span>
-      <span style="font-size:13px;font-weight:600;color:white;background:#C0392B;padding:3px 10px;border-radius:20px;">−{{ dish.promotion.discount_percent }}%</span>
+      <span class="dish-detail-price-original">{{ dish.price }} ₽</span>
+      <span class="dish-detail-price-discount">−{{ dish.promotion.discount_percent }}%</span>
       {% endif %}
     </div>
 
-    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <div class="dish-detail-actions">
       <a href="{% url 'main:dish-edit' dish.pk %}" class="btn btn-primary">Редактировать</a>
       <a href="{% url 'main:dish-upload' dish.pk %}" class="btn btn-outline">Загрузить фото</a>
       <a href="{% url 'main:dish-delete' dish.pk %}" class="btn btn-danger">Удалить</a>
@@ -71,11 +71,11 @@
 
 <!-- Теги -->
 {% if dish.tags.all %}
-<div style="margin-top:40px;">
-  <h3 style="font-size:16px;font-weight:600;margin-bottom:12px;">Теги</h3>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+<div class="dish-tags-section">
+  <h3>Теги</h3>
+  <div class="dish-tags-list">
     {% for tag in dish.tags.all %}
-    <span style="background:#F5F0E8;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;">{{ tag.name }}</span>
+    <span class="dish-tag">{{ tag.name }}</span>
     {% endfor %}
   </div>
 </div>
@@ -83,8 +83,8 @@
 
 <!-- Ингредиенты -->
 {% if dish.dish_ingredients.all %}
-<div style="margin-top:40px;">
-  <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:16px;">Состав</h3>
+<div class="dish-ingredients-section">
+  <h3>Состав</h3>
   <div class="table-wrap">
     <table>
       <thead>

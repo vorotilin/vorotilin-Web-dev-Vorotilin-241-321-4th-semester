@@ -13,7 +13,7 @@
 
 <h1 class="page-title">{{ action }}</h1>
 
-<div class="form-card" style="max-width:640px;margin-top:24px;">
+<div class="form-card form-card--wide" style="margin-top:1.5rem;">
   <form method="post">
     {% csrf_token %}
 
@@ -46,7 +46,7 @@
     </div>
     {% endfor %}
 
-    <div class="form-actions" style="margin-top:8px;">
+    <div class="form-actions" style="margin-top:0.5rem;">
       <button type="submit" class="btn btn-primary">Сохранить</button>
       {% if dish %}
       <a href="{% url 'main:dish-detail' dish.pk %}" class="btn btn-outline">Отмена</a>
@@ -56,26 +56,4 @@
     </div>
   </form>
 </div>
-
-<style>
-  .form-card select,
-  .form-card textarea,
-  .form-card input:not([type=checkbox]) {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    font-size: 14px;
-    font-family: 'Montserrat', sans-serif;
-    background: var(--white);
-    color: var(--text);
-    transition: border-color 0.2s;
-  }
-  .form-card select:focus,
-  .form-card textarea:focus,
-  .form-card input:focus {
-    outline: none;
-    border-color: var(--green-btn);
-  }
-</style>
 {% endblock %}
