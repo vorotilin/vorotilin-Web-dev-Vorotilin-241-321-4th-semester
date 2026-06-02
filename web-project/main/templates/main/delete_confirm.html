@@ -1,0 +1,18 @@
+{% extends 'main/base.html' %}
+{% block title %}Удаление блюд — Пельмешка{% endblock %}
+{% block content %}
+<div class="form-card" style="max-width:480px;">
+  <div style="width:48px;height:48px;background:#FFF3CD;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 9V13M12 17H12.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#856404" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h1 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:12px;">Удаление недоступных блюд</h1>
+  <p style="font-size:15px;color:#666;margin-bottom:24px;">Будет удалено блюд: <strong style="color:#C0392B;font-size:20px;">{{ count }}</strong></p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Удалить</button>
+      <a href="{% url 'main:index' %}" class="btn btn-outline">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Пельмешка — главная{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section style="background:#302622;border-radius:20px;padding:60px 48px;margin-bottom:48px;display:flex;align-items:center;justify-content:space-between;gap:32px;">
+  <div>
+    <img src="{% static 'main/logo-main.png' %}" alt="Пельмешка" style="height:64px;margin-bottom:14px;display:block;">
+    <p style="color:rgba(255,255,255,0.5);font-size:17px;margin-bottom:28px;">Домашние вкусности рядом с вами</p>
+    <form class="search-bar" method="get" action="{% url 'main:dish-search' %}">
+      <input type="text" name="q" class="form-control" placeholder="Найти блюдо..." value="{{ request.GET.q|default:'' }}"
+             style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:white;">
+      <button type="submit" class="btn btn-primary">Найти</button>
+    </form>
+  </div>
+</section>
+
+<!-- WIDGET 1: АКЦИИ -->
+<section style="margin-bottom:48px;">
+  <div class="section-header">
+    <h2 class="section-title">Акции</h2>
+    <a href="{% url 'main:promotions-list' %}" class="section-link">Все акции →</a>
+  </div>
+  {% if active_promos %}
+  <div class="cards-row" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+    {% for promo in active_promos %}
+    <div style="background:white;border-radius:16px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-size:13px;font-weight:600;color:#856404;background:#FFF3CD;padding:3px 10px;border-radius:20px;">Акция</span>
+        {% if promo.finished_at %}
+        <span style="font-size:12px;color:#999;">до {{ promo.finished_at|date:"d.m.Y" }}</span>
+        {% endif %}
+      </div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;margin-bottom:8px;">{{ promo.name }}</h3>
+      {% if promo.description %}
+      <p style="font-size:13px;color:#666;line-height:1.5;">{{ promo.description|truncatewords:20 }}</p>
+      {% endif %}
+      {% if promo.url %}
+      <a href="{{ promo.url }}" style="display:inline-block;margin-top:14px;font-size:13px;color:#619648;font-weight:600;">Подробнее →</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-warning">Активных акций сейчас нет.</div>
+  {% endif %}
+</section>
+
+<!-- WIDGET 2: ХИТЫ ПРОДАЖ -->
+<section style="margin-bottom:48px;">
+  <div class="section-header">
+    <h2 class="section-title">Хиты продаж</h2>
+    <a href="{% url 'main:hits' %}" class="section-link">Смотреть все →</a>
+  </div>
+  {% if hits %}
+  <div class="cards-row">
+    {% for dish in hits %}
+    <a href="{% url 'main:dish-detail' dish.pk %}" class="dish-card">
+      {% if dish.image %}
+      <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-card-img">
+      {% else %}
+      <div class="dish-card-img-placeholder">
+        <img src="{% static 'main/logo.svg' %}" alt="" style="filter:invert(30%) sepia(10%);">
+      </div>
+      {% endif %}
+      <div class="dish-card-body">
+        <span class="dish-card-badge hit">Хит</span>
+        <div class="dish-card-name">{{ dish.name }}</div>
+        <div class="dish-card-footer">
+          <span class="dish-card-price">{{ dish.price }} ₽</span>
+          <span style="font-size:12px;color:#999;">{{ dish.weight }} г</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state-icon">
+      <img src="{% static 'main/logo.svg' %}" alt="" style="filter:invert(40%);">
+    </div>
+    <div class="empty-state-text">Хиты продаж не найдены</div>
+  </div>
+  {% endif %}
+</section>
+
+<!-- WIDGET 3: СТАТИСТИКА КАТЕГОРИЙ -->
+<section style="margin-bottom:48px;">
+  <div class="section-header">
+    <h2 class="section-title">Меню по категориям</h2>
+    <a href="{% url 'main:dish-list' %}" class="section-link">Всё меню →</a>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;">
+    {% for cat in categories_stats %}
+    <a href="{{ cat.get_absolute_url }}" style="background:white;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.07);text-decoration:none;color:inherit;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      <div style="width:40px;height:40px;background:var(--cream);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+        <img src="{% static 'main/logo.svg' %}" alt="" style="width:24px;height:24px;filter:invert(25%) sepia(40%) saturate(500%) hue-rotate(60deg);">
+      </div>
+      <div style="font-weight:600;font-size:15px;margin-bottom:4px;">{{ cat.name }}</div>
+      <div style="font-size:13px;color:#999;">{{ cat.total_dishes }} блюд{% if cat.avg_price %} · ср. {{ cat.avg_price|floatformat:0 }} ₽{% endif %}</div>
+    </a>
+    {% empty %}
+    <p style="color:#999;">Категорий нет</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

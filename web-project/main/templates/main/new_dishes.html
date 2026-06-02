@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% block title %}Новинки — Пельмешка{% endblock %}
+{% block content %}
+<h1 class="page-title">Новинки</h1>
+<p class="page-subtitle">Блюда, добавленные за последние 30 дней</p>
+<div class="cards-row">
+  {% for dish in dishes %}
+  <a href="{% url 'main:dish-detail' dish.pk %}" class="dish-card">
+    {% if dish.image %}<img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-card-img">
+    {% else %}<div class="dish-card-img-placeholder" style="height:160px;"></div>{% endif %}
+    <div class="dish-card-body">
+      <span class="dish-card-badge new">Новинка</span>
+      <div class="dish-card-name">{{ dish.name }}</div>
+      <div class="dish-card-footer">
+        <span class="dish-card-price">{{ dish.price }} ₽</span>
+        <span style="font-size:12px;color:#999;">{{ dish.created_at|date:"d.m" }}</span>
+      </div>
+    </div>
+  </a>
+  {% empty %}
+  <div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-text">Новинок пока нет</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

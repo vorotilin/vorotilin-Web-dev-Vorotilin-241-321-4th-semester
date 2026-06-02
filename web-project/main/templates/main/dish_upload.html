@@ -1,0 +1,30 @@
+{% extends 'main/base.html' %}
+{% block title %}Загрузка фото — {{ dish.name }}{% endblock %}
+{% block content %}
+<div style="margin-bottom:24px;">
+  <a href="{% url 'main:dish-detail' dish.pk %}" style="color:#999;text-decoration:none;font-size:14px;">← К блюду</a>
+</div>
+<h1 class="page-title">Загрузка файлов</h1>
+<p class="page-subtitle">{{ dish.name }}</p>
+<div class="form-card" style="margin-top:8px;">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in form %}
+    <div class="form-group">
+      <label class="form-label">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div style="color:#C0392B;font-size:13px;margin-top:4px;">{{ field.errors.0 }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      <a href="{% url 'main:dish-detail' dish.pk %}" class="btn btn-outline">Отмена</a>
+    </div>
+  </form>
+</div>
+<style>
+  .form-card input[type=file] {
+    padding: 8px 0; border: none; font-size: 14px; font-family: 'Montserrat', sans-serif;
+  }
+</style>
+{% endblock %}

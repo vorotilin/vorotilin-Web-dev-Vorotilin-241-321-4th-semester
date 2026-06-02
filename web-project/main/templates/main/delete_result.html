@@ -1,0 +1,9 @@
+{% extends 'main/base.html' %}
+{% block title %}Удалено — Пельмешка{% endblock %}
+{% block content %}
+<div class="form-card" style="max-width:480px;">
+  <h1 style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;margin-bottom:16px;">Готово</h1>
+  <p style="font-size:15px;color:#666;margin-bottom:24px;">Удалено блюд: <strong style="color:var(--text);font-size:20px;">{{ deleted }}</strong></p>
+  <a href="{% url 'main:dish-list' %}" class="btn btn-primary">К меню</a>
+</div>
+{% endblock %}

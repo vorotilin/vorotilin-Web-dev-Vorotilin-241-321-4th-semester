@@ -1,16 +1,32 @@
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
+from django.http import Http404
 from django.utils import timezone
 from datetime import timedelta
-from django.db.models import Count, Sum, Avg
+from django.db.models import Count, Sum, Avg, F, Q
+from django.core.cache import cache
+from django.views.decorators.cache import cache_page
 
-from django.shortcuts import redirect
-from .models import Categories, Dishes, Orders, Ingredients, Roles, Tags
-from .forms import TagForm
+from .models import Categories, Dishes, Orders, Ingredients, Roles, Tags, Promotions
+from .forms import TagForm, DishUploadForm, DishForm
 
 
 def index(request):
-    categories = Categories.objects.prefetch_related('dishes').order_by('name')
-    context = {'categories': categories}
+    now = timezone.now()
+    hits = Dishes.available.filter(feature='hit').order_by('-created_at')[:5]
+    active_promos = Promotions.objects.filter(
+        started_at__lte=now
+    ).filter(
+        Q(finished_at__isnull=True) | Q(finished_at__gte=now)
+    ).order_by('-started_at')[:4]
+    categories_stats = Categories.objects.annotate(
+        total_dishes=Count('dishes'),
+        avg_price=Avg('dishes__price')
+    ).order_by('name')
+    context = {
+        'hits': hits,
+        'active_promos': active_promos,
+        'categories_stats': categories_stats,
+    }
     return render(request, 'main/index.html', context)
 
 
@@ -23,7 +39,7 @@ def category_detail(request, slug):
 
 def dish_detail(request, pk):
     dish = get_object_or_404(
-        Dishes.objects.select_related('category', 'promotion').prefetch_related('tags', 'dish_ingredients__ingredient'),
+        Dishes.objects.prefetch_related('tags', 'dish_ingredients__ingredient'),
         pk=pk
     )
     context = {'dish': dish}
@@ -170,3 +186,106 @@ def statistics(request):
         'total_revenue': total_revenue,
     }
     return render(request, 'main/statistics.html', context)
+
+
+def dish_upload(request, pk):
+    try:
+        dish = Dishes.objects.get(pk=pk)
+    except Dishes.DoesNotExist:
+        raise Http404('Блюдо не найдено')
+    if request.method == 'POST':
+        form = DishUploadForm(request.POST, request.FILES, instance=dish)
+        if form.is_valid():
+            form.save()
+            return redirect('main:dish-detail', pk=dish.pk)
+    else:
+        form = DishUploadForm(instance=dish)
+    return render(request, 'main/dish_upload.html', {'form': form, 'dish': dish})
+
+
+@cache_page(60 * 15)
+def promotions_list(request):
+    promotions = Promotions.objects.all()
+    return render(request, 'main/promotions_list.html', {'promotions': promotions})
+
+
+def dish_search(request):
+    query = request.GET.get('q', '')
+    dishes = Dishes.objects.none()
+    if query:
+        dishes = Dishes.available.filter(name__icontains=query)
+    names = Dishes.available.values('name', 'price').order_by('name')
+    name_list = Dishes.available.values_list('name', flat=True)
+    total = Dishes.available.count()
+    has_hits = Dishes.available.filter(feature='hit').exists()
+    context = {
+        'query': query,
+        'dishes': dishes,
+        'names': names,
+        'name_list': name_list,
+        'total': total,
+        'has_hits': has_hits,
+    }
+    return render(request, 'main/dish_search.html', context)
+
+
+def cancel_old_orders(request):
+    updated = Orders.objects.filter(status='new').update(status='cancelled')
+    context = {'updated': updated}
+    return render(request, 'main/cancel_result.html', context)
+
+
+def delete_unavailable_dishes(request):
+    if request.method == 'POST':
+        deleted_count, _ = Dishes.objects.filter(is_available=False).delete()
+        return render(request, 'main/delete_result.html', {'deleted': deleted_count})
+    count = Dishes.objects.filter(is_available=False).count()
+    return render(request, 'main/delete_confirm.html', {'count': count})
+
+
+def apply_discount(request):
+    Dishes.objects.filter(feature='promo').update(price=F('price') * 9 / 10)
+    dishes = Dishes.objects.filter(feature='promo').values('name', 'price')
+    context = {'dishes': dishes}
+    return render(request, 'main/discount_result.html', context)
+
+
+def dish_list(request):
+    dishes = Dishes.objects.select_related('category').order_by('category__name', 'name')
+    context = {'dishes': dishes}
+    return render(request, 'main/dish_list.html', context)
+
+
+def dish_create(request):
+    form = DishForm(request.POST or None)
+    if form.is_valid():
+        form.save()
+        return redirect('main:dish-list')
+    return render(request, 'main/dish_form.html', {'form': form, 'action': 'Добавить блюдо'})
+
+
+def dish_edit(request, pk):
+    dish = get_object_or_404(Dishes, pk=pk)
+    form = DishForm(request.POST or None, instance=dish)
+    if form.is_valid():
+        form.save()
+        return redirect('main:dish-detail', pk=dish.pk)
+    return render(request, 'main/dish_form.html', {'form': form, 'action': 'Редактировать блюдо', 'dish': dish})
+
+
+def dish_delete_view(request, pk):
+    dish = get_object_or_404(Dishes, pk=pk)
+    if request.method == 'POST':
+        dish.delete()
+        return redirect('main:dish-list')
+    return render(request, 'main/dish_delete.html', {'dish': dish})
+
+
+def category_stats(request):
+    stats = cache.get('category_stats')
+    if stats is None:
+        stats = list(Categories.objects.annotate(
+            total=Count('dishes')
+        ).values('name', 'total'))
+        cache.set('category_stats', stats, 60 * 10)
+    return render(request, 'main/category_stats.html', {'stats': stats})

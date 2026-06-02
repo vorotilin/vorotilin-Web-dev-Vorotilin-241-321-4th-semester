@@ -1,0 +1,63 @@
+{% extends 'main/base.html' %}
+{% block title %}Заказ #{{ order.pk }} — Пельмешка{% endblock %}
+{% block content %}
+<div style="margin-bottom:24px;">
+  <a href="{% url 'main:orders-in-progress' %}" style="color:#999;text-decoration:none;font-size:14px;">← Заказы</a>
+</div>
+<h1 class="page-title">Заказ #{{ order.pk }}</h1>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;margin-bottom:32px;">
+  <div class="form-card" style="max-width:100%;">
+    <h3 style="font-size:16px;font-weight:600;margin-bottom:16px;">Клиент</h3>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <span style="color:#999;">Имя</span><span style="font-weight:600;">{{ order.customer_name }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <span style="color:#999;">Телефон</span><span>{{ order.phone }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <span style="color:#999;">Адрес</span><span>{{ order.address }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <span style="color:#999;">Статус</span><span class="dish-card-badge">{{ order.get_status_display }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border);">
+        <span style="color:#999;">Оплачен</span><span style="color:{% if order.is_paid %}var(--green){% else %}#C0392B{% endif %};font-weight:600;">{{ order.is_paid|yesno:"Да,Нет" }}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;">
+        <span style="color:#999;">Дата</span><span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div style="background:var(--green);color:white;border-radius:16px;padding:24px;margin-bottom:16px;">
+      <div style="font-size:13px;opacity:0.7;margin-bottom:4px;">Итого</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;">{{ order.total_price }} ₽</div>
+    </div>
+    {% if order.comment %}
+    <div class="form-card" style="max-width:100%;padding:20px;">
+      <div style="font-size:12px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">Комментарий</div>
+      <p style="font-size:14px;color:var(--text);">{{ order.comment }}</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+<h2 style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:16px;">Состав заказа</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Блюдо</th><th>Цена</th><th>Кол-во</th><th>Сумма</th></tr></thead>
+    <tbody>
+      {% for item in order.items.all %}
+      <tr>
+        <td style="font-weight:600;">{{ item.dish_name }}</td>
+        <td style="color:#999;">{{ item.dish_price }} ₽</td>
+        <td>× {{ item.quantity }}</td>
+        <td style="font-weight:700;">{{ item.get_total }} ₽</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" style="text-align:center;padding:32px;color:#999;">Позиций нет</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

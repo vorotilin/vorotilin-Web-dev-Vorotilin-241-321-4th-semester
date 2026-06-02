@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% block title %}Заказы в работе — Пельмешка{% endblock %}
+{% block content %}
+<h1 class="page-title">Заказы в работе</h1>
+<p class="page-subtitle">Статусы: новый, готовится, доставляется</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>#</th><th>Клиент</th><th>Телефон</th><th>Статус</th><th>Дата</th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td><a href="{% url 'main:order-detail' order.pk %}" style="color:var(--green);font-weight:600;">#{{ order.pk }}</a></td>
+        <td>{{ order.customer_name }}</td>
+        <td style="color:#999;">{{ order.phone }}</td>
+        <td><span class="dish-card-badge">{{ order.get_status_display }}</span></td>
+        <td style="color:#999;">{{ order.created_at|date:"d.m.Y H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" style="text-align:center;padding:40px;color:#999;">Нет активных заказов</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

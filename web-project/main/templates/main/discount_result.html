@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% block title %}Скидка применена — Пельмешка{% endblock %}
+{% block content %}
+<h1 class="page-title">Скидка 10% применена</h1>
+<p class="page-subtitle">Обновлены цены акционных блюд через <code>F('price') * 9 / 10</code></p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Блюдо</th><th>Новая цена</th></tr></thead>
+    <tbody>
+      {% for dish in dishes %}
+      <tr>
+        <td style="font-weight:600;">{{ dish.name }}</td>
+        <td style="font-weight:700;color:var(--green);">{{ dish.price }} ₽</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="2" style="text-align:center;padding:40px;color:#999;">Нет акционных блюд</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div style="margin-top:24px;">
+  <a href="{% url 'main:index' %}" class="btn btn-outline">На главную</a>
+</div>
+{% endblock %}

@@ -1,4 +1,12 @@
 from django.contrib import admin
+from django.http import HttpResponse
+from django.utils import timezone
+import io
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.units import cm
 from .models import Roles, Users, Categories, Promotions, Tags, Dishes, Ingredients, DishIngredients, Orders, OrderItems
 
 
@@ -40,6 +48,7 @@ class RolesAdmin(admin.ModelAdmin):
     inlines = [UsersInline]
 
     @admin.display(description='Кол-во пользователей')
+    
     def user_count(self, obj):
         return obj.users.count()
 
@@ -88,6 +97,43 @@ class TagsAdmin(admin.ModelAdmin):
     search_fields = ('name',)
 
 
+def export_dishes_pdf(modeladmin, request, queryset):
+    pdfmetrics.registerFont(TTFont('Arial', 'C:/Windows/Fonts/arial.ttf'))
+    pdfmetrics.registerFont(TTFont('Arial-Bold', 'C:/Windows/Fonts/arialbd.ttf'))
+
+    buffer = io.BytesIO()
+    p = canvas.Canvas(buffer, pagesize=A4)
+    _, height = A4
+
+    p.setFont('Arial-Bold', 16)
+    p.drawString(2 * cm, height - 2 * cm, f'Меню Пельмешки — {timezone.now().strftime("%d.%m.%Y")}')
+
+    p.setFont('Arial', 12)
+    y = height - 3.5 * cm
+    for dish in queryset:
+        line = f'{dish.name}  |  {dish.category}  |  {dish.price} руб.  |  {dish.weight} г'
+        p.drawString(2 * cm, y, line)
+        y -= 0.8 * cm
+        if y < 2 * cm:
+            p.showPage()
+            p.setFont('Arial', 12)
+            y = height - 2 * cm
+
+    p.save()
+    buffer.seek(0)
+    response = HttpResponse(buffer, content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="men.pdf"'
+    return response
+
+export_dishes_pdf.short_description = 'Экспортировать меню (PDF)'
+
+
+def mark_available(modeladmin, request, queryset):
+    queryset.update(is_available=True)
+
+mark_available.short_description = 'Отметить как доступные'
+
+
 @admin.register(Dishes)
 class DishesAdmin(admin.ModelAdmin):
     list_display = ('name', 'category', 'price', 'weight', 'feature', 'is_available', 'created_at')
@@ -99,6 +145,7 @@ class DishesAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
     filter_horizontal = ('tags',)
     inlines = [DishIngredientsInline]
+    actions = [export_dishes_pdf, mark_available]
 
 
 @admin.register(Ingredients)

@@ -66,6 +66,8 @@ class Categories(models.Model):
 class Promotions(models.Model):
     name = models.CharField(max_length=200, verbose_name='Название')
     description = models.TextField(blank=True, verbose_name='Описание')
+    url = models.URLField(blank=True, verbose_name='Ссылка на акцию')
+    discount_percent = models.PositiveSmallIntegerField(default=0, verbose_name='Скидка, %')
     started_at = models.DateTimeField(default=timezone.now, verbose_name='Дата начала')
     finished_at = models.DateTimeField(null=True, blank=True, verbose_name='Дата окончания')
 
@@ -109,6 +111,7 @@ class Dishes(models.Model):
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Цена')
     weight = models.IntegerField(verbose_name='Вес (г)')
     image = models.ImageField(upload_to='dishes/', blank=True, null=True, verbose_name='Фото')
+    nutrition_file = models.FileField(upload_to='nutrition/', blank=True, null=True, verbose_name='Файл КБЖУ')
     is_available = models.BooleanField(default=True, verbose_name='В наличии')
     category = models.ForeignKey(
         Categories,
@@ -157,6 +160,16 @@ class Dishes(models.Model):
 
     def get_absolute_url(self):
         return reverse('main:dish-detail', kwargs={'pk': self.pk})
+
+    def price_with_discount(self, percent):
+        from decimal import Decimal
+        return self.price * (1 - Decimal(percent) / 100)
+
+    @property
+    def final_price(self):
+        if self.promotion and self.promotion.is_active() and self.promotion.discount_percent > 0:
+            return self.price_with_discount(self.promotion.discount_percent)
+        return self.price
 
 
 class Ingredients(models.Model):

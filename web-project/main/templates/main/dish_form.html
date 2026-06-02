@@ -1,0 +1,81 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ action }} — Пельмешка{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:24px;">
+  {% if dish %}
+  <a href="{% url 'main:dish-detail' dish.pk %}" style="color:#666;text-decoration:none;font-size:14px;">← К блюду</a>
+  {% else %}
+  <a href="{% url 'main:dish-list' %}" style="color:#666;text-decoration:none;font-size:14px;">← К списку</a>
+  {% endif %}
+</div>
+
+<h1 class="page-title">{{ action }}</h1>
+
+<div class="form-card" style="max-width:640px;margin-top:24px;">
+  <form method="post">
+    {% csrf_token %}
+
+    {% for field in form %}
+    <div class="form-group">
+      <label class="form-label" for="{{ field.id_for_label }}">
+        {{ field.label }}{% if field.field.required %} <span style="color:#C0392B;">*</span>{% endif %}
+      </label>
+      {% if field.html_name == 'is_available' %}
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;cursor:pointer;">
+          {{ field }} В наличии
+        </label>
+      {% elif field.html_name == 'tags' %}
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+          {% for choice in field %}
+          <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;cursor:pointer;">
+            {{ choice.tag }} {{ choice.choice_label }}
+          </label>
+          {% endfor %}
+        </div>
+      {% else %}
+        {{ field }}
+      {% endif %}
+      {% if field.errors %}
+      <div style="color:#C0392B;font-size:13px;margin-top:4px;">{{ field.errors.0 }}</div>
+      {% endif %}
+      {% if field.help_text %}
+      <div style="color:#999;font-size:12px;margin-top:4px;">{{ field.help_text }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="form-actions" style="margin-top:8px;">
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      {% if dish %}
+      <a href="{% url 'main:dish-detail' dish.pk %}" class="btn btn-outline">Отмена</a>
+      {% else %}
+      <a href="{% url 'main:dish-list' %}" class="btn btn-outline">Отмена</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<style>
+  .form-card select,
+  .form-card textarea,
+  .form-card input:not([type=checkbox]) {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .form-card select:focus,
+  .form-card textarea:focus,
+  .form-card input:focus {
+    outline: none;
+    border-color: var(--green-btn);
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% block title %}Активные акции — Пельмешка{% endblock %}
+{% block content %}
+<h1 class="page-title">Активные акции</h1>
+<p class="page-subtitle">Блюда, участвующие в акциях прямо сейчас</p>
+<div class="cards-row" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));">
+  {% for dish in dishes %}
+  <a href="{% url 'main:dish-detail' dish.pk %}" class="dish-card">
+    {% if dish.image %}<img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-card-img">
+    {% else %}<div class="dish-card-img-placeholder" style="background:var(--cream);height:160px;"></div>{% endif %}
+    <div class="dish-card-body">
+      <span class="dish-card-badge promo">{{ dish.promotion.name }}</span>
+      <div class="dish-card-name">{{ dish.name }}</div>
+      <div class="dish-card-footer">
+        <span class="dish-card-price">{{ dish.price }} ₽</span>
+        <span style="font-size:12px;color:#999;">{{ dish.category.name }}</span>
+      </div>
+    </div>
+  </a>
+  {% empty %}
+  <div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-text">Нет блюд с активными акциями</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

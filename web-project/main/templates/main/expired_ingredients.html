@@ -1,0 +1,23 @@
+{% extends 'main/base.html' %}
+{% block title %}Просроченные ингредиенты — Пельмешка{% endblock %}
+{% block content %}
+<h1 class="page-title">Просроченные ингредиенты</h1>
+<p class="page-subtitle">Ингредиенты с истёкшим сроком годности</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Название</th><th>Ед. изм.</th><th>Остаток</th><th>Срок годности</th></tr></thead>
+    <tbody>
+      {% for ing in ingredients %}
+      <tr>
+        <td style="font-weight:600;">{{ ing.name }}</td>
+        <td style="color:#999;">{{ ing.get_unit_display }}</td>
+        <td>{{ ing.stock_quantity }}</td>
+        <td style="color:#C0392B;font-weight:600;">{{ ing.expiration_date|date:"d.m.Y" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" style="text-align:center;padding:40px;color:#999;">Просроченных ингредиентов нет</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
