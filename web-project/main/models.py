@@ -272,7 +272,7 @@ class OrderItems(models.Model):
         related_name='items',
         verbose_name='Заказ'
     )
-    dish_name = models.CharField(max_length=201, verbose_name='Название блюда')
+    dish_name = models.CharField(max_length=203, verbose_name='Название блюда')
     dish_price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Цена на момент заказа')
     quantity = models.IntegerField(verbose_name='Количество')
 
